@@ -622,7 +622,7 @@ weapon_touch
 
 void() weapon_touch =
 {
-	local	float	current, best, new;
+	local	float	current, new;
 	local	entity	stemp;
 	local	float	leave;
 
@@ -633,10 +633,11 @@ void() weapon_touch =
 		return;
 
 // if the player was using his best weapon, change up to the new one if better		
-	stemp = self;
+	/*stemp = self;
 	self = other;
 	best = W_BestWeapon();
 	self = stemp;
+	*/
 
 	if (deathmatch == 2 || coop)
 		leave = 1;
@@ -672,16 +673,17 @@ void() weapon_touch =
 
 	bound_other_ammo ();
 
-	stemp = self;
-	self = other;
+	if (current != new) {
+		stemp = self;
+		self = other;
 
-	if (!deathmatch)
-		W_ChangeWeapon(new);
-	else
-		Deathmatch_Weapon (new);
-
-	self = stemp;
-
+		if (!deathmatch)
+			W_ChangeWeapon(new);
+		else
+			Deathmatch_Weapon(new);
+		self = stemp;
+	}
+	
 	if (leave)
 		return;
 
@@ -1610,7 +1612,8 @@ void() BackpackTouch =
 	self = other;
 
 // change to the weapon
-	W_ChangeWeapon(new);
+	if (current != new)
+		W_ChangeWeapon(new);
 };
 
 /*
